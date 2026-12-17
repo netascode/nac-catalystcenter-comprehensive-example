@@ -13,8 +13,44 @@ catalyst_center:
         autonomous_system_number: 65002
     fabric_sites:
       - name: Global/Poland/Krakow
-        authentication_template:
-          name: No Authentication
+        fabric_devices:
+          - name: BR10
+            fabric_roles:
+              - BORDER_NODE
+              - CONTROL_PLANE_NODE
+            border_types:
+              - LAYER_3
+            default_exit: true
+            import_external_routes: false
+            local_autonomous_system_number: 65001
+            l3_handoffs:
+              - ip_transit_name: BGP65002
+                interfaces:
+                  - name: GigabitEthernet1/0/3
+                    virtual_networks:
+                      - name: Campus
+                        local_ip_address: 172.16.100.1/24
+                        peer_ip_address: 172.16.100.2/24
+                        vlan: 100
+          - name: EDGE01
+            fabric_roles:
+              - EDGE_NODE
+            port_assignments:
+              interfaces:
+                - interface_name: GigabitEthernet1/0/2
+                  connected_device_type: "USER_DEVICE"
+                  data_vlan_name: "192_168_100_0-Campus"
+                  authenticate_template_name: "No Authentication"
+          - name: EDGE02
+            fabric_roles:
+              - EDGE_NODE
+            port_assignments:
+              interfaces:
+                - interface_name: GigabitEthernet1/0/3
+                  connected_device_type: "USER_DEVICE"
+                  data_vlan_name: "192_168_100_0-Campus"
+                  authenticate_template_name: "No Authentication"
+        authentication_template_name: No Authentication
         pub_sub_enabled: true
         l3_virtual_networks:
           - BYOD
@@ -38,19 +74,3 @@ catalyst_center:
             auto_generate_vlan_name: true
             traffic_type: DATA
             l3_virtual_network: Printers
-    border_devices:
-      - name: BR10
-        border_types:
-          - LAYER_3
-        default_exit: true
-        import_external_routes: false
-        local_autonomous_system_number: 65001
-        l3_handoffs:
-          - name: BGP65002
-            interfaces:
-              - name: GigabitEthernet1/0/3
-                virtual_networks:
-                  - name: Campus
-                    local_ip_address: 172.16.100.1/24
-                    peer_ip_address: 172.16.100.2/24
-                    vlan: 100

@@ -2,28 +2,60 @@
 catalyst_center:
   sites:
     areas:
-      - name: Global
       - name: Poland
-        parent_name: Global
-      - name: Krakow
-        parent_name: Global/Poland
-        network_settings:
-          aaa_servers: AAA_Settings
-        ip_pools_reservations:
-          - CampusVN-IPPool
-          - GuestVN-IPPool
-          - PrintersVN-IPPool
-          - BYOD-IPPool
-    buildings:
-      - name: Bld A
-        latitude: 50.0623225
-        longitude: 19.937975
-        country: Poland
-        parent_name: Global/Poland/Krakow
-    floors:
-      - name: FLOOR_1
-        floor_number: 1
-        parent_name: Global/Poland/Krakow/Bld A
-      - name: FLOOR_2
-        floor_number: 2
-        parent_name: Global/Poland/Krakow/Bld A
+        areas:
+          - name: Krakow
+            network_settings:
+              aaa_servers:
+                - name: AAA_Settings
+                  client_and_endpoint_aaa:
+                    server_type: ISE
+                    protocol: RADIUS
+                    primary_ip: 198.18.133.27
+              ip_pools_reservations:
+                - name: CampusVN-IPPool
+                  global_pool: Overlay
+                  prefix_length: 24
+                  subnet: 192.168.100.0
+                  gateway: 192.168.100.1
+                  dhcp_servers:
+                    - 198.18.130.11
+                  dns_servers:
+                    - 198.18.130.11
+                - name: GuestVN-IPPool
+                  global_pool: Overlay
+                  prefix_length: 24
+                  subnet: 192.168.101.0
+                  gateway: 192.168.101.1
+                  dhcp_servers:
+                    - 198.18.130.11
+                  dns_servers:
+                    - 198.18.130.11
+                - name: PrintersVN-IPPool
+                  global_pool: Overlay
+                  prefix_length: 24
+                  subnet: 192.168.102.0
+                  gateway: 192.168.102.1
+                  dhcp_servers:
+                    - 198.18.130.11
+                  dns_servers:
+                    - 198.18.130.11
+                - name: BYOD-IPPool
+                  global_pool: Overlay
+                  prefix_length: 24
+                  subnet: 192.168.103.0
+                  gateway: 192.168.103.1
+                  dhcp_servers:
+                    - 198.18.130.11
+                  dns_servers:
+                    - 198.18.130.11
+            buildings:
+              - name: Bld A
+                latitude: 50.0623225
+                longitude: 19.937975
+                country: Poland
+                floors:
+                  - name: FLOOR_1
+                    floor_number: 1
+                  - name: FLOOR_2
+                    floor_number: 2

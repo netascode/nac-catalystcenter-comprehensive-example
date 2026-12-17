@@ -2,7 +2,6 @@ terraform {
   required_providers {
     catalystcenter = {
       source  = "CiscoDevNet/catalystcenter"
-      version = "0.4.7"
     }
   }
 }
@@ -16,10 +15,9 @@ provider "catalystcenter" {
 
 module "catalyst_center" {
   source  = "netascode/nac-catalystcenter/catalystcenter"
-  version = "0.3.0"
+  version = "1.0.0"
 
   yaml_directories      = ["data/"]
   templates_directories = ["data/templates/"]
 
-  use_bulk_api = true
 }

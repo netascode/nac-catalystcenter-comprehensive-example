@@ -1,6 +1,6 @@
 ---
 catalyst_center:
-  templates:
+  cli_templates:
     projects:
       - name: VirtualCat9k
         dayn_templates:

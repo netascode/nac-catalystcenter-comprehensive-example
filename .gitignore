@@ -426,3 +426,5 @@ key
 .pabotsuitenames
 
 tests/results/
+
+defaults.yaml

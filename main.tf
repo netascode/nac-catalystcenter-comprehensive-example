@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     catalystcenter = {
-      source  = "CiscoDevNet/catalystcenter"
+      source = "CiscoDevNet/catalystcenter"
     }
   }
 }
@@ -19,5 +19,4 @@ module "catalyst_center" {
 
   yaml_directories      = ["data/"]
   templates_directories = ["data/templates/"]
-
 }
